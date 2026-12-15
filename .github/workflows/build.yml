@@ -14,23 +14,28 @@ jobs:
     if: "!contains(github.event.head_commit.message, 'skip ci') && !contains(github.event.head_commit.message, 'dependabot')"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Set node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          registry-url: https://registry.npmjs.org/
-          node-version: 16.x
+          node-version: 22
 
       - name: Setup
-        run: npm i -g pnpm
+        run: npm i -g pnpm@12.29.0 vite-plus@1.10.0
 
       - name: Install
-        run: pnpm install --no-frozen-lockfile
+        run: vp install --no-frozen-lockfile
+
+      - name: Check
+        run: vp check
+
+      - name: Typecheck
+        run: vp run typecheck
 
       - name: Build
-        run: pnpm build
+        run: vp build
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4.3.3

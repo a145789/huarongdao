@@ -1,20 +1,22 @@
-import { defineStore } from "pinia";
-import { reactive, toRefs } from "vue";
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
 
-export const useStore = defineStore("Game", () => {
-  const state = reactive({
-    currentLevelIndex: 0,
-    isShowLevel: true,
-  });
+export const useStore = defineStore('Game', () => {
+  const currentLevelIndex = ref(0)
+  const isShowLevel = ref(true)
 
-  const setCurrentLevelIndex = (index: number) =>
-    (state.currentLevelIndex = index);
+  const setCurrentLevelIndex = (index: number) => {
+    currentLevelIndex.value = index
+  }
 
-  const setIsShowLevel = (bol: boolean) => (state.isShowLevel = bol);
+  const setIsShowLevel = (bol: boolean) => {
+    isShowLevel.value = bol
+  }
 
   return {
-    ...toRefs(state),
+    currentLevelIndex,
+    isShowLevel,
     setCurrentLevelIndex,
     setIsShowLevel,
-  };
-});
+  }
+})

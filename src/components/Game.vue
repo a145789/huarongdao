@@ -1,22 +1,23 @@
-<script setup lang="ts">
+<script setup lang="ts" vapor>
+import { ref } from 'vue'
 import { useStore } from '@/store'
 import { gameConfig } from '@/constants'
-import vTouchdir, { Direction } from 'vtouchdir'
+import { vTouchdir, Direction } from '@/directives/touchdir'
 
-const { currentLevelIndex, setIsShowLevel } = $(useStore())
+const store = useStore()
 
-const { layout: genLayout, name: gameName } = gameConfig[currentLevelIndex]
+const { layout: genLayout, name: gameName } = gameConfig[store.currentLevelIndex]
 
-let layout = $ref(genLayout())
-let step = $ref(0)
-let visible = $ref(false)
+const layout = ref(genLayout())
+const step = ref(0)
+const visible = ref(false)
 
 function backLevel() {
-  setIsShowLevel(true)
+  store.setIsShowLevel(true)
 }
 function rest() {
-  layout = genLayout()
-  step = 0
+  layout.value = genLayout()
+  step.value = 0
 }
 
 function modalHandle(type: 'rest' | 'backLevel') {
@@ -26,7 +27,7 @@ function modalHandle(type: 'rest' | 'backLevel') {
     backLevel()
   }
 
-  visible = false
+  visible.value = false
 }
 
 function genPx(num: number) {
@@ -34,7 +35,7 @@ function genPx(num: number) {
 }
 
 function handle(dir: Direction, index: number) {
-  const { top, left, width, height, name } = layout[index]
+  const { top, left, width, height, name } = layout.value[index]
   let newTop = top
   let newLeft = left
   switch (dir) {
@@ -54,17 +55,12 @@ function handle(dir: Direction, index: number) {
     default:
       break
   }
-  if (
-    newTop < 0 ||
-    newTop + height > 300 ||
-    newLeft < 0 ||
-    newLeft + width > 240
-  ) {
+  if (newTop < 0 || newTop + height > 300 || newLeft < 0 || newLeft + width > 240) {
     return
   }
 
   if (
-    layout.some(({ top: t, left: l, width: w, height: h }, i) => {
+    layout.value.some(({ top: t, left: l, width: w, height: h }, i) => {
       if (i === index) {
         return false
       }
@@ -73,29 +69,25 @@ function handle(dir: Direction, index: number) {
           return (
             top === t + h &&
             newTop < t + h &&
-            ((newLeft >= l && newLeft + width <= l + w) ||
-              (newLeft < l + w && newLeft + width > l))
+            ((newLeft >= l && newLeft + width <= l + w) || (newLeft < l + w && newLeft + width > l))
           )
         case Direction.DOWN:
           return (
             top + height === t &&
             newTop + height > t &&
-            ((newLeft >= l && newLeft + width <= l + w) ||
-              (newLeft < l + w && newLeft + width > l))
+            ((newLeft >= l && newLeft + width <= l + w) || (newLeft < l + w && newLeft + width > l))
           )
         case Direction.LEFT:
           return (
             left === l + w &&
             newLeft < l + w &&
-            ((newTop >= t && newTop + height <= t + h) ||
-              (newTop < t + h && newTop + height > t))
+            ((newTop >= t && newTop + height <= t + h) || (newTop < t + h && newTop + height > t))
           )
         case Direction.RIGHT:
           return (
             left + width === l &&
             newLeft + width > l &&
-            ((newTop >= t && newTop + height <= t + h) ||
-              (newTop < t + h && newTop + height > t))
+            ((newTop >= t && newTop + height <= t + h) || (newTop < t + h && newTop + height > t))
           )
 
         default:
@@ -106,10 +98,10 @@ function handle(dir: Direction, index: number) {
     return
   }
 
-  layout[index] = { ...layout[index], top: newTop, left: newLeft }
-  step++
+  layout.value[index] = { ...layout.value[index], top: newTop, left: newLeft }
+  step.value++
   if (name === '曹操' && newTop === 180 && newLeft === 60) {
-    visible = true
+    visible.value = true
   }
 }
 </script>
@@ -118,23 +110,22 @@ function handle(dir: Direction, index: number) {
   <div>
     <h3 class="text-#549b70 dark:text-#d1d5db text-center">{{ gameName }}</h3>
     <div
-      class="w-240px h-300px border-4px border-#141e1b33 dark:border-#0d8e66 relative transition duration-700"
+      class="w-240px h-300px border-4px border-solid border-#141e1b33 dark:border-#0d8e66 relative transition duration-700"
     >
       <div
-        v-for="(
-          { name, top, left, width, height, backgroundColor }, index
-        ) in layout"
+        v-for="(item, index) in layout"
+        :key="index"
         class="flex justify-center items-center font-20px absolute rounded-md box-border border-2px border-#9abeaf dark:border-#141e1b transition-all"
         :style="{
-          top: genPx(top),
-          left: genPx(left),
-          width: genPx(width),
-          height: genPx(height),
-          backgroundColor
+          top: genPx(item.top),
+          left: genPx(item.left),
+          width: genPx(item.width),
+          height: genPx(item.height),
+          backgroundColor: item.backgroundColor,
         }"
-        v-touchdir.prevent="(dir: Direction) => handle(dir, index)"
+        v-touchdir.prevent="(dir) => handle(dir, index)"
       >
-        {{ name }}
+        {{ item.name }}
       </div>
       <div
         class="absolute w-120px h-4px -bottom-4px left-60px bg-#9abeaf dark:bg-#141e1b transition duration-700"
@@ -149,33 +140,21 @@ function handle(dir: Direction, index: number) {
     <!-- Modal -->
     <Teleport to="body">
       <Transition name="fade" mode="out-in">
-        <div
-          class="fixed h-full w-full top-0 z-50 overflow-hidden"
-          v-show="visible"
-        >
+        <div class="fixed h-full w-full top-0 z-50 overflow-hidden" v-show="visible">
           <div class="absolute h-full w-full bg-gray-600 opacity-75" />
           <div class="absolute h-full w-full flex items-center justify-center">
-            <div
-              class="bg-#9abeaf dark:bg-#141e1b rounded-lg shadow-xl px-6 py-6 overflow-hidden"
-            >
+            <div class="bg-#9abeaf dark:bg-#141e1b rounded-lg shadow-xl px-6 py-6 overflow-hidden">
               <h3 class="text-#549b70 dark:text-#d1d5db text-center">
                 恭喜你，通关{{ gameName }}！
               </h3>
-              <div
-                class="text-#229453 dark:text-#d1d5db mt-8 text-center font-bold"
-              >
+              <div class="text-#229453 dark:text-#d1d5db mt-8 text-center font-bold">
                 仅用了 {{ step }} 步，太厉害了。
               </div>
-              <div
-                class="text-#229453 dark:text-#d1d5db mt-4 text-center w-200px"
-              >
+              <div class="text-#229453 dark:text-#d1d5db mt-4 text-center w-200px">
                 Give 朱浩: hope you happy everyday !!!
               </div>
               <div class="mt-12 flex justify-around">
-                <div
-                  class="cursor-pointer underline dark:text-#eee"
-                  @click="modalHandle('rest')"
-                >
+                <div class="cursor-pointer underline dark:text-#eee" @click="modalHandle('rest')">
                   重置
                 </div>
                 <div

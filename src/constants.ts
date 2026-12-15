@@ -4,7 +4,7 @@ const genCaocao = (top = 0, left = 60) => ({
   height: 120,
   backgroundColor: '#f0f5e5',
   top,
-  left
+  left,
 })
 const genBing = (top: number, left: number) => ({
   name: '兵',
@@ -12,7 +12,7 @@ const genBing = (top: number, left: number) => ({
   height: 60,
   backgroundColor: '#92b3a5',
   top,
-  left
+  left,
 })
 const genLine = (top: number, left: number, name: string) => ({
   name,
@@ -20,7 +20,7 @@ const genLine = (top: number, left: number, name: string) => ({
   height: 60,
   backgroundColor: '#5cb3cc',
   top,
-  left
+  left,
 })
 
 const genVertical = (top: number, left: number, name: string) => ({
@@ -29,7 +29,7 @@ const genVertical = (top: number, left: number, name: string) => ({
   height: 120,
   backgroundColor: '#5dbe8a',
   top,
-  left
+  left,
 })
 
 export const gameConfig: {
@@ -56,12 +56,12 @@ export const gameConfig: {
       genBing(180, 120),
       genVertical(120, 180, '张飞'),
       genBing(240, 0),
-      genBing(240, 180)
+      genBing(240, 180),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '横竖皆将',
@@ -75,12 +75,12 @@ export const gameConfig: {
       genBing(120, 180),
       genBing(180, 180),
       genBing(240, 0),
-      genBing(240, 180)
+      genBing(240, 180),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '守口如瓶',
@@ -94,12 +94,12 @@ export const gameConfig: {
       genBing(120, 180),
       genBing(180, 180),
       genLine(240, 0, '关羽'),
-      genLine(240, 120, '张飞')
+      genLine(240, 120, '张飞'),
     ],
     blank: () => [
       { top: 120, left: 120 },
-      { top: 180, left: 120 }
-    ]
+      { top: 180, left: 120 },
+    ],
   },
   {
     name: '层层设防',
@@ -113,12 +113,12 @@ export const gameConfig: {
       genLine(180, 60, '关羽'),
       genBing(120, 180),
       genBing(180, 180),
-      genLine(240, 60, '张飞')
+      genLine(240, 60, '张飞'),
     ],
     blank: () => [
       { top: 240, left: 0 },
-      { top: 240, left: 180 }
-    ]
+      { top: 240, left: 180 },
+    ],
   },
   {
     name: '三军联防',
@@ -132,12 +132,12 @@ export const gameConfig: {
       genBing(240, 0),
       genLine(180, 60, '张飞'),
       genBing(180, 180),
-      genBing(240, 180)
+      genBing(240, 180),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '堵塞要道',
@@ -151,12 +151,12 @@ export const gameConfig: {
       genVertical(120, 60, '赵云'),
       genLine(120, 120, '马超'),
       genLine(180, 120, '关羽'),
-      genLine(240, 60, '张飞')
+      genLine(240, 60, '张飞'),
     ],
     blank: () => [
       { top: 240, left: 0 },
-      { top: 240, left: 180 }
-    ]
+      { top: 240, left: 180 },
+    ],
   },
   {
     name: '水泄不通',
@@ -170,12 +170,12 @@ export const gameConfig: {
       genLine(180, 0, '关羽'),
       genLine(180, 120, '张飞'),
       genBing(240, 0),
-      genBing(240, 180)
+      genBing(240, 180),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '四路皆兵',
@@ -189,12 +189,12 @@ export const gameConfig: {
       genLine(180, 0, '赵云'),
       genLine(180, 120, '马超'),
       genLine(240, 0, '关羽'),
-      genLine(240, 120, '张飞')
+      genLine(240, 120, '张飞'),
     ],
     blank: () => [
       { top: 0, left: 180 },
-      { top: 60, left: 180 }
-    ]
+      { top: 60, left: 180 },
+    ],
   },
   {
     name: '五虎拦路',
@@ -208,12 +208,12 @@ export const gameConfig: {
       genBing(180, 120),
       genBing(180, 180),
       genBing(240, 0),
-      genBing(240, 180)
+      genBing(240, 180),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '兵将连环',
@@ -227,12 +227,12 @@ export const gameConfig: {
       genLine(180, 0, '关羽'),
       genLine(180, 120, '张飞'),
       genBing(240, 0),
-      genBing(240, 180)
+      genBing(240, 180),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '插翅难飞',
@@ -246,12 +246,12 @@ export const gameConfig: {
       genBing(120, 180),
       genVertical(180, 0, '马超'),
       genVertical(180, 180, '关羽'),
-      genLine(180, 60, '张飞')
+      genLine(180, 60, '张飞'),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '齐头并进',
@@ -265,12 +265,12 @@ export const gameConfig: {
       genBing(120, 180),
       genVertical(180, 0, '马超'),
       genVertical(180, 180, '关羽'),
-      genLine(180, 60, '张飞')
+      genLine(180, 60, '张飞'),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
+      { top: 240, left: 120 },
+    ],
   },
   {
     name: '兵分三路',
@@ -284,11 +284,11 @@ export const gameConfig: {
       genVertical(180, 0, '关羽'),
       genVertical(180, 180, '张飞'),
       genBing(180, 60),
-      genBing(180, 120)
+      genBing(180, 120),
     ],
     blank: () => [
       { top: 240, left: 60 },
-      { top: 240, left: 120 }
-    ]
-  }
+      { top: 240, left: 120 },
+    ],
+  },
 ]
