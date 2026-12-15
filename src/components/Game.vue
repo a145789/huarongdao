@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useStore } from '@/store'
 import { gameConfig } from '@/constants'
 import { vTouchdir, Direction } from '@/directives/touchdir'
+import { solve } from '@/solver'
 
 const store = useStore()
 
@@ -11,11 +12,46 @@ const { layout: genLayout, name: gameName } = gameConfig[store.currentLevelIndex
 const layout = ref(genLayout())
 const step = ref(0)
 const visible = ref(false)
+const autoPlaying = ref(false)
+const remaining = ref(0)
+let autoTimer: ReturnType<typeof setTimeout> | undefined
+
+function stopAuto() {
+  if (autoTimer !== undefined) clearTimeout(autoTimer)
+  autoTimer = undefined
+  autoPlaying.value = false
+  remaining.value = 0
+}
+
+// 用 A* 算出解法后，每隔 250ms 自动执行一步
+function autoSolve() {
+  if (autoPlaying.value) return
+  const moves = solve(layout.value)
+  if (!moves) {
+    alert('当前局面无解')
+    return
+  }
+  autoPlaying.value = true
+  let i = 0
+  const next = () => {
+    if (i >= moves.length) {
+      stopAuto()
+      return
+    }
+    const move = moves[i++]
+    remaining.value = moves.length - i
+    handle(move.dir as Direction, move.index)
+    autoTimer = setTimeout(next, 250)
+  }
+  next()
+}
 
 function backLevel() {
+  stopAuto()
   store.setIsShowLevel(true)
 }
 function rest() {
+  stopAuto()
   layout.value = genLayout()
   step.value = 0
 }
@@ -133,6 +169,12 @@ function handle(dir: Direction, index: number) {
     </div>
     <div class="flex justify-around mt-2 dark:text-#eee">
       <div>步数：{{ step }}</div>
+      <div
+        :class="autoPlaying ? 'cursor-not-allowed opacity-60' : 'cursor-pointer underline'"
+        @click="autoSolve"
+      >
+        {{ autoPlaying ? `自动通关中(剩${remaining}步)` : '自动通关' }}
+      </div>
       <div class="cursor-pointer underline" @click="rest">重置</div>
       <div class="cursor-pointer underline" @click="backLevel">返回关卡</div>
     </div>
